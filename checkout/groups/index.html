@@ -260,8 +260,8 @@ src="https://www.facebook.com/tr?id=1268398628617400&ev=PageView&noscript=1"></n
           <h2>Assinatura confirmada</h2>
           <p>Sua vaga está garantida. O próximo passo é entrar na Comunidade Voice, é lá que ficam as mentorias e os materiais.</p>
           <p id="successCobranca" style="font-size:13.5px;color:var(--muted)"></p>
-          <a class="joinbtn" id="joinBtn" href="#" target="_blank" rel="noopener">Entrar na Comunidade Voice</a>
-          <p class="joinnote">Esse convite é pessoal, não compartilhe. Enviamos o mesmo link para o seu e-mail, caso precise depois.</p>
+          <a class="joinbtn" id="joinBtn" href="https://app.comunidadevoice.com.br/entrar">Fazer meu cadastro e entrar</a>
+          <p class="joinnote" id="joinNote">Vamos te levar para o cadastro na Comunidade em instantes. O mesmo link também vai para o seu e-mail.</p>
           <div class="ref">Código da assinatura: <strong id="subId">—</strong></div>
         </div>
 
@@ -722,6 +722,7 @@ src="https://www.facebook.com/tr?id=1268398628617400&ev=PageView&noscript=1"></n
       if (r.body.joinUrl) {
         var jb = document.getElementById('joinBtn');
         jb.href = r.body.joinUrl;
+        setTimeout(function () { location.href = r.body.joinUrl; }, 4000);
         jb.style.display = 'inline-block';
       }
       var valorHoje = (r.body.valorHoje != null) ? Number(r.body.valorHoje) : rNow.valorHoje;
